@@ -91,7 +91,7 @@ jobs:
           role-duration-seconds: 9000
       - name: "${{ needs.setup.outputs.ci_step_name_prefix }} Build"
         id: build
-        uses: ./.github/actions/ci/build
+        uses: $/.github/actions/ci/build
         with:
           git_sha: ${{ inputs.git_sha }}
           k8s_version: ${{ matrix.k8s_version }}
@@ -101,7 +101,7 @@ jobs:
       - if: ${{ inputs.goal == 'test' }}
         name: "${{ needs.setup.outputs.ci_step_name_prefix }} Test"
         id: test
-        uses: ./.github/actions/ci/kubetest2
+        uses: $/.github/actions/ci/kubetest2
         with:
           ami_id: ${{ steps.build.outputs.ami_id }}
           k8s_version: ${{ matrix.k8s_version }}

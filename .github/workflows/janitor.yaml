@@ -22,7 +22,7 @@ jobs:
         with:
           aws-region: ${{ secrets.AWS_REGION }}
           role-to-assume: ${{ secrets.AWS_ROLE_ARN_JANITOR }}
-      - uses: ./.github/actions/janitor/kubetest2-sweeper
+      - uses: $/.github/actions/janitor/kubetest2-sweeper
         with:
           max_resource_age_duration: 3h
   ami-sweeper:
@@ -36,7 +36,7 @@ jobs:
         with:
           aws-region: ${{ secrets.AWS_REGION }}
           role-to-assume: ${{ secrets.AWS_ROLE_ARN_JANITOR }}
-      - uses: ./.github/actions/janitor/ami-sweeper
+      - uses: $/.github/actions/janitor/ami-sweeper
         with:
           # 3 days
           max_age_seconds: 259200
